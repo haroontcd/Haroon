@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festive & Birthday Greetings by Haroon Syed</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    text-align: center;
+    padding: 20px;
+  }
+  h1 { color: #fff; }
+  .festival-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+  }
+  .festival-buttons button {
+    border: none;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+    width: 140px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .festival-buttons button:hover { transform: scale(1.05); }
+  .festival-buttons img {
+    width: 100%;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+  .festival-buttons span { display: block; padding: 8px; font-weight: bold; }
+  input, textarea {
+    width: 80%;
+    max-width: 400px;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+  #greetingCard {
+    display: none;
+    margin: 30px auto;
+    padding: 30px;
+    width: 400px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+  }
+  #greetingCard img { width: 100%; border-radius: 15px; }
+  #greetingCard h2 { color: #ff6600; }
+  #downloadBtn {
+    display: none;
+    background-color: #008CBA;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+  }
+  #downloadBtn:hover { background-color: #006a89; }
+</style>
+</head>
+<body>
+
+<h1>🎉 Seasonal & Birthday Greetings Generator 🎉</h1>
+
+<div class="festival-buttons">
+  <button onclick="selectFestival('Ramadan Kareem')">
+    <img crossOrigin="anonymous" src="https://media.assettype.com/gulfnews%2Fimport%2F2010%2F8%2F11%2F1_16a07fc0823.666844_3083963110_16a07fc0823_large.jpg?w=480&auto=format,compress&fit=max" alt="Mosque">
+    <span>Ramadan Kareem</span>
+  </button>
+  <button onclick="selectFestival('Eid Mubarak')">
+    <img crossOrigin="anonymous" src="https://upload.wikimedia.org/wikipedia/en/7/7d/Sheikh_Zayed_Mosque_view.jpg" alt="Eid Mosque">
+    <span>Eid Mubarak</span>
+  </button>
+  <button onclick="selectFestival('Diwali')">
+    <img crossOrigin="anonymous" src="https://www.shutterstock.com/image-vector/indian-festival-lights-happy-diwali-600nw-2519586061.jpg" alt="Diwali">
+    <span>Diwali</span>
+  </button>
+  <button onclick="selectFestival('National Day')">
+    <img crossOrigin="anonymous" src="https://www.shutterstock.com/shutterstock/photos/2642740107/display_1500/stock-vector-united-arab-emirates-flag-wavy-abstract-background-vector-illustration-2642740107.jpg" alt="UAE Flag">
+    <span>National Day</span>
+  </button>
+  <button onclick="selectFestival('Christmas')">
+    <img crossOrigin="anonymous" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/NativityChristmasLights2.jpg/1200px-NativityChristmasLights2.jpg" alt="Santa">
+    <span>Christmas</span>
+  </button>
+  <button onclick="selectFestival('Islamic New Year')">
+    <img crossOrigin="anonymous" src="https://www.shutterstock.com/shutterstock/photos/2255095897/display_1500/stock-vector-ramadan-greeting-card-cartoon-style-islamic-arabic-writing-ramadhan-illustration-drawing-2255095897.jpg" alt="Mosque">
+    <span>Islamic New Year</span>
+  </button>
+  <!-- 🎂 New Birthday Button -->
+  <button onclick="selectFestival('Birthday')">
+    <img crossOrigin="anonymous" src="https://www.shutterstock.com/shutterstock/photos/2586468923/display_1500/stock-vector-colorful-birthday-party-vector-set-festive-cake-balloons-gifts-and-decorations-perfect-for-2586468923.jpg" alt="Birthday Balloons">
+    <span>Birthday</span>
+  </button>
+</div>
+
+<input type="text" id="name" placeholder="Enter recipient's name"><br>
+<textarea id="customMessage" rows="3" placeholder="Enter your custom message"></textarea><br>
+<button onclick="generateCard()">Generate Greeting</button>
+
+<div id="greetingCard">
+  <img id="festivalImg" src="" alt="">
+  <h2 id="festivalTitle"></h2>
+  <p id="customText"></p>
+  <p id="greetingText"></p>
+  <p><strong id="fromText"></strong></p>
+</div>
+
+<button id="downloadBtn" onclick="downloadGreeting()">Download as JPEG</button>
+
+<!-- html2canvas library -->
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+<script>
+let selectedFestival = "";
+
+function selectFestival(name) {
+  selectedFestival = name;
+  alert(name + " selected!");
+}
+
+function generateCard() {
+  const name = document.getElementById('name').value;
+  const message = document.getElementById('customMessage').value;
+  if (!selectedFestival) { alert("Please select a festival first!"); return; }
+  if (!name) { alert("Please enter the recipient's name."); return; }
+
+  const defaultMessages = {
+    "Ramadan Kareem": "Wishing you a blessed and peaceful Ramadan!",
+    "Eid Mubarak": "May your Eid be filled with joy, love, and blessings!",
+    "Diwali": "May your life shine bright like Diwali lights!",
+    "National Day": "Celebrating the unity and pride of our great nation!",
+    "Christmas": "Wishing you a joyful and merry Christmas!",
+    "Islamic New Year": "May this Islamic New Year bring peace and prosperity!",
+    "Birthday": "Wishing you a day full of smiles, laughter, and sweet surprises! 🎂🎈"
+  };
+
+  const btnImg = document.querySelector(`button[onclick*="${selectedFestival}"] img`);
+  document.getElementById('festivalImg').src = btnImg.src;
+  document.getElementById('festivalTitle').innerText = selectedFestival;
+  document.getElementById('customText').innerText = "Dear " + name + ",";
+  document.getElementById('greetingText').innerText = message || defaultMessages[selectedFestival];
+  document.getElementById('fromText').innerText = "With best wishes, HAROON SYED 🌸";
+  document.getElementById('greetingCard').style.display = "block";
+  document.getElementById('downloadBtn').style.display = "inline-block";
+}
+
+function downloadGreeting() {
+  html2canvas(document.querySelector("#greetingCard"), { useCORS: true, scale: 2 }).then(canvas => {
+    const link = document.createElement("a");
+    link.download = selectedFestival.replace(/\s/g, "_") + "_Greeting.jpg";
+    link.href = canvas.toDataURL("image/jpeg", 1.0);
+    link.click();
+  });
+}
+</script>
+
+<!-- Fancy Footer -->
+<footer style="margin-top: 60px; text-align: center; font-family: 'Poppins', sans-serif;">
+  <p style="display: inline-block; 
+            background: linear-gradient(90deg, #0078D7, #00C6FF, #0078D7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 24px;
+            font-weight: bold;
+            animation: glow 2s infinite alternate;
+            text-shadow: 0 0 10px rgba(0, 150, 255, 0.3);">
+    ✨ Project designed by HAROON SYED, Grade 5 M ✨
+  </p>
+
+  <style>
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(0,150,255,0.4), 0 0 20px rgba(0,150,255,0.3); }
+      to { text-shadow: 0 0 20px rgba(0,150,255,0.7), 0 0 30px rgba(0,150,255,0.6); }
+    }
+  </style>
+</footer>
+
+</body>
+</html>
